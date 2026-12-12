@@ -19,22 +19,15 @@ form.search {
     margin: 0 auto;
 }
 
-#live-search-input {
-    width: 100%;
-    padding: 10px;
-    background: var(--ninoxa-look-input-background, #fff);
-    color: var(--ninoxa-look-input-text, inherit);
-    border: 1px solid var(--ninoxa-look-border, #ddd);
-    border-radius: var(--ninoxa-look-radius, 4px);
-}
-
 .search-input-wrapper {
     position: relative;
     display: block;
     width: 100%;
 }
 
-.search-input-wrapper input[type="search"] {
+.search-input-wrapper input[type="search"],
+.search-input-wrapper input[name="s"],
+.search-input-wrapper .ninoxa-live-search-input {
     width: 100%;
     min-height: 100%;
     box-sizing: border-box;
