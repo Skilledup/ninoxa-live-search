@@ -153,7 +153,7 @@ form.search {
 .live-search-no-results {
     padding: 10px;
     background: var(--ninoxa-look-results-background, #fff);
-    color: #666;
+    color: var(--ninoxa-look-results-text, #333);
     text-align: center;
 }
 
