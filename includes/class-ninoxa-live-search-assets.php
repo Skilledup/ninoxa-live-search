@@ -86,7 +86,7 @@ class Ninoxa_Live_Search_Assets {
 			$look_values['--ninoxa-look-separator-width'] = $separator_width . 'px';
 		}
 
-		$inline_css = ':root{' . implode( '', array_map(
+		$inline_css = '.search-input-wrapper, .live-search-results{' . implode( '', array_map(
 			static function ( $value, $key ) {
 				return $key . ':' . $value . ';';
 			},

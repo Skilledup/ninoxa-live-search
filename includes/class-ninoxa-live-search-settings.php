@@ -408,50 +408,54 @@ class Ninoxa_Live_Search_Settings {
 			</div>
 			<div class="settings-card-body">
 				<p class="settings-card-intro"><?php esc_html_e( 'Choose plugin defaults or customize the search field and results panel.', 'ninoxa-live-search' ); ?></p>
+				<?php $this->render_field_card( 'look_preset', $options ); ?>
+			</div>
+		</div>
 
-				<?php
-				$this->render_field_card( 'look_preset', $options );
-				?>
-
-				<div class="ninoxa-settings-collapsible<?php echo $custom ? ' is-expanded' : ''; ?>" id="ninoxa-look-custom-options">
-					<div class="ninoxa-settings-collapsible__inner ninoxa-look-custom-grid">
+		<div class="ninoxa-settings-collapsible<?php echo $custom ? ' is-expanded' : ''; ?>" id="ninoxa-look-custom-options">
+			<div class="ninoxa-look-sections">
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Search Field', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
 						<?php
 						$this->render_field_card( 'look_accent_color', $options );
 						$this->render_field_card( 'look_input_background', $options );
 						$this->render_field_card( 'look_input_text', $options );
 						$this->render_field_card( 'look_border_color', $options );
+						$this->render_field_card( 'look_border_radius', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Results Panel', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
 						$this->render_field_card( 'look_results_background', $options );
 						$this->render_field_card( 'look_results_text', $options );
 						$this->render_field_card( 'look_link_color', $options );
-						$this->render_field_card( 'look_border_radius', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Result Separators', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
 						$this->render_field_card( 'look_separator_color', $options );
 						$this->render_field_card( 'look_separator_width', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Keyboard Selection', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
 						$this->render_field_card( 'look_selected_background', $options );
 						$this->render_field_card( 'look_selected_text', $options );
 						$this->render_field_card( 'look_selected_border', $options );
 						?>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="ninoxa-settings-card">
-			<div class="settings-card-header">
-				<h3><?php esc_html_e( 'Preview', 'ninoxa-live-search' ); ?></h3>
-			</div>
-			<div class="settings-card-body">
-				<div class="ninoxa-look-preview" data-ninoxa-look-preview>
-					<div class="ninoxa-look-preview-input">
-						<span><?php esc_html_e( 'Search', 'ninoxa-live-search' ); ?></span>
-						<kbd>Ctrl + K</kbd>
-					</div>
-					<div class="ninoxa-look-preview-modes">
-						<button type="button" class="is-active"><?php esc_html_e( 'All words', 'ninoxa-live-search' ); ?></button>
-						<button type="button"><?php esc_html_e( 'Any word', 'ninoxa-live-search' ); ?></button>
-					</div>
-					<div class="ninoxa-look-preview-results">
-						<a href="#" class="ninoxa-look-preview-result is-selected"><?php esc_html_e( 'Selected search result', 'ninoxa-live-search' ); ?></a>
-						<a href="#" class="ninoxa-look-preview-result"><?php esc_html_e( 'Another search result', 'ninoxa-live-search' ); ?></a>
 					</div>
 				</div>
 			</div>
