@@ -2,9 +2,9 @@
 Contributors: macse2
 Tags: search, live search, ajax search, real-time search
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPL-3.0
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -87,6 +87,11 @@ Yes. It works out of the box with standard WordPress search forms across all the
 
 == Changelog ==
 
+= 1.3.6 =
+* Added customizable look-and-feel settings for live-search results.
+* Added support for custom input selectors and text colors for no-results messages.
+* Improved and expanded the settings interface styling for live-search look-and-feel options.
+
 = 1.3.5 =
 * Fixed arrow-key navigation so the results list scrolls to keep the highlighted result in view.
 
@@ -137,6 +142,9 @@ Yes. It works out of the box with standard WordPress search forms across all the
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.6 =
+Adds customizable live-search appearance settings, including result selection styles and no-results text colors.
 
 = 1.3.5 =
 Keeps the highlighted search result in view when moving through results with the arrow keys.

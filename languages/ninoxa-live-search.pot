@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Ninoxa Live Search 1.3.0\n"
+"Project-Id-Version: Ninoxa Live Search 1.3.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ninoxa-live-search\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-31T16:13:09+00:00\n"
+"POT-Creation-Date: 2026-12-12T19:11:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: ninoxa-live-search\n"
@@ -41,64 +41,70 @@ msgstr ""
 msgid "https://profiles.wordpress.org/macse2/"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:86
+#: includes/class-ninoxa-live-search-assets.php:133
 msgid "Search suggestions"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:87
+#: includes/class-ninoxa-live-search-assets.php:134
 msgid "1 suggestion available"
 msgstr ""
 
 #. translators: %d is the number of suggestions available.
-#: includes/class-ninoxa-live-search-assets.php:89
+#: includes/class-ninoxa-live-search-assets.php:136
 #, php-format
 msgid "%d suggestions available"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:90
+#: includes/class-ninoxa-live-search-assets.php:137
 msgid "Search temporarily unavailable. Please try again."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:91
+#: includes/class-ninoxa-live-search-assets.php:138
 msgid "Search security token refresh failed"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:92
+#: includes/class-ninoxa-live-search-assets.php:139
 msgid "Search request failed"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-assets.php:93
+#: includes/class-ninoxa-live-search-assets.php:140
 #: includes/class-ninoxa-live-search-settings.php:162
 msgid "Matching"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-options.php:54
-#: includes/class-ninoxa-live-search-settings.php:862
-#: includes/class-ninoxa-live-search-settings.php:896
-msgid "All words"
-msgstr ""
-
-#: includes/class-ninoxa-live-search-options.php:58
-#: includes/class-ninoxa-live-search-settings.php:868
-#: includes/class-ninoxa-live-search-settings.php:897
-msgid "Any word"
-msgstr ""
-
-#: includes/class-ninoxa-live-search-options.php:62
-#: includes/class-ninoxa-live-search-settings.php:874
-#: includes/class-ninoxa-live-search-settings.php:898
-msgid "Exact phrase"
-msgstr ""
-
-#: includes/class-ninoxa-live-search-options.php:66
-#: includes/class-ninoxa-live-search-settings.php:880
-#: includes/class-ninoxa-live-search-settings.php:899
-msgid "Whole word"
+#. translators: %s is the matching mode label, e.g. "All words".
+#: includes/class-ninoxa-live-search-assets.php:142
+#, php-format
+msgid "Matching: %s"
 msgstr ""
 
 #: includes/class-ninoxa-live-search-options.php:70
-#: includes/class-ninoxa-live-search-settings.php:886
-#: includes/class-ninoxa-live-search-settings.php:900
+#: includes/class-ninoxa-live-search-settings.php:1136
+#: includes/class-ninoxa-live-search-settings.php:1170
+msgid "All words"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-options.php:74
+#: includes/class-ninoxa-live-search-settings.php:1142
+#: includes/class-ninoxa-live-search-settings.php:1171
+msgid "Any word"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-options.php:78
+#: includes/class-ninoxa-live-search-settings.php:1148
+#: includes/class-ninoxa-live-search-settings.php:1172
+msgid "Exact phrase"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-options.php:82
+#: includes/class-ninoxa-live-search-settings.php:1154
+#: includes/class-ninoxa-live-search-settings.php:1173
+msgid "Whole word"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-options.php:86
+#: includes/class-ninoxa-live-search-settings.php:1160
+#: includes/class-ninoxa-live-search-settings.php:1174
 msgid "Fuzzy"
 msgstr ""
 
@@ -136,8 +142,8 @@ msgid "Ninoxa"
 msgstr ""
 
 #: includes/class-ninoxa-live-search-settings.php:104
-#: includes/class-ninoxa-live-search-settings.php:596
-#: includes/class-ninoxa-live-search-settings.php:627
+#: includes/class-ninoxa-live-search-settings.php:728
+#: includes/class-ninoxa-live-search-settings.php:759
 msgid "Disabled"
 msgstr ""
 
@@ -162,7 +168,7 @@ msgid "Add one key besides Ctrl, Alt, Shift, or Cmd."
 msgstr ""
 
 #: includes/class-ninoxa-live-search-settings.php:110
-#: includes/class-ninoxa-live-search-settings.php:704
+#: includes/class-ninoxa-live-search-settings.php:839
 msgid "Keyboard shortcut must contain one key and optional modifiers like Ctrl, Alt, Shift, or Cmd."
 msgstr ""
 
@@ -175,7 +181,7 @@ msgid "Settings tabs"
 msgstr ""
 
 #: includes/class-ninoxa-live-search-settings.php:150
-#: includes/class-ninoxa-live-search-settings.php:753
+#: includes/class-ninoxa-live-search-settings.php:910
 msgid "General"
 msgstr ""
 
@@ -184,334 +190,487 @@ msgid "Loading"
 msgstr ""
 
 #: includes/class-ninoxa-live-search-settings.php:168
+#: includes/class-ninoxa-live-search-settings.php:922
+msgid "Look & Feel"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:174
 msgid "About"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:194
+#: includes/class-ninoxa-live-search-settings.php:204
 msgid "Save settings"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:219
-#: includes/class-ninoxa-live-search-settings.php:403
+#: includes/class-ninoxa-live-search-settings.php:229
+#: includes/class-ninoxa-live-search-settings.php:502
 msgid "Keyboard Shortcut"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:222
+#: includes/class-ninoxa-live-search-settings.php:232
 msgid "Choose how visitors trigger live search from the keyboard."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:232
+#: includes/class-ninoxa-live-search-settings.php:237
+#: includes/class-ninoxa-live-search-settings.php:946
+msgid "Type-to-search"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:240
+#: includes/class-ninoxa-live-search-settings.php:949
+msgid "When enabled, typing two printable characters in quick succession anywhere on the page (outside inputs) focuses the search field and inserts the typed text. Keys are captured before the browser so this also works in Firefox when \"Search for text when you start typing\" is on. Disabled by default; leave off if your theme or plugins use single-key shortcuts."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:245
+#: includes/class-ninoxa-live-search-settings.php:953
+msgid "Focus outline"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:248
+msgid "Show the plugin's focus outline and box shadow on the search field. Turn this off to keep your theme's focus styles instead."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:258
 msgid "Search Results"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:235
+#: includes/class-ninoxa-live-search-settings.php:261
 msgid "Control the number of instant search results shown to visitors."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:257
+#: includes/class-ninoxa-live-search-settings.php:283
 msgid "Loading Spinner"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:260
+#: includes/class-ninoxa-live-search-settings.php:286
 msgid "Show a spinning indicator inside the search field while results load."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:264
+#: includes/class-ninoxa-live-search-settings.php:290
 msgid "Enable spinner"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:287
+#: includes/class-ninoxa-live-search-settings.php:313
 msgid "Light Sweep"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:290
+#: includes/class-ninoxa-live-search-settings.php:316
 msgid "Animate a light sweep across the search field while results load."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:294
+#: includes/class-ninoxa-live-search-settings.php:320
 msgid "Enable light sweep"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:318
+#: includes/class-ninoxa-live-search-settings.php:344
 msgid "Match every word in the query (the standard WordPress behaviour)."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:319
+#: includes/class-ninoxa-live-search-settings.php:345
 msgid "Match posts that contain any of the words (broader results)."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:320
+#: includes/class-ninoxa-live-search-settings.php:346
 msgid "Match the query as a single exact phrase."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:321
+#: includes/class-ninoxa-live-search-settings.php:347
 msgid "Match whole words only, ignoring partial matches."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:322
+#: includes/class-ninoxa-live-search-settings.php:348
 msgid "Fuzzy — tolerate one-character typos (missing, wrong, or extra letter)."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:330
+#: includes/class-ninoxa-live-search-settings.php:356
 msgid "Result Matching"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:333
+#: includes/class-ninoxa-live-search-settings.php:359
 msgid "Let visitors switch how results are matched, right from the search field. Powered entirely by the native WordPress search engine."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:337
+#: includes/class-ninoxa-live-search-settings.php:363
 msgid "Show matching controls on the frontend"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:340
-msgid "When enabled, a small set of buttons lets visitors choose the matching mode. At least two modes must be enabled for the controls to appear."
+#: includes/class-ninoxa-live-search-settings.php:366
+msgid "When enabled, a small set of buttons lets visitors choose the matching mode. At least two modes must be enabled for the controls to appear. While the search field is focused, Alt+1, Alt+2, and so on switch modes without leaving the input."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:347
+#: includes/class-ninoxa-live-search-settings.php:373
 msgid "Available matching modes"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:376
+#: includes/class-ninoxa-live-search-settings.php:407
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:410
+msgid "Choose plugin defaults or customize the search field and results panel."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:418
+msgid "Search Field"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:431
+msgid "Results Panel"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:442
+msgid "Result Separators"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:452
+msgid "Keyboard Selection"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:475
 msgid "Ninoxa Live Search adds real-time, AJAX-powered search results to any standard WordPress search form. Results appear instantly as the visitor types — no page reload needed."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:377
+#: includes/class-ninoxa-live-search-settings.php:476
 msgid "Compatible with Polylang and WPML for multilingual sites. Fully accessible with keyboard navigation and ARIA attributes. Lightweight with no external dependencies."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:380
+#: includes/class-ninoxa-live-search-settings.php:479
 msgid "View on WordPress.org"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:405
+#: includes/class-ninoxa-live-search-settings.php:504
 msgid "A shortcut hint badge appears inside the search field to guide visitors. Leave the shortcut empty to hide it entirely."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:413
+#: includes/class-ninoxa-live-search-settings.php:512
 msgid "Examples"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:415
+#: includes/class-ninoxa-live-search-settings.php:514
 msgid "Popular shortcuts: Ctrl+K for command-palette style, Ctrl+/ for search, or just / for quick access."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:423
+#: includes/class-ninoxa-live-search-settings.php:522
 msgid "Loading Indicators"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:425
+#: includes/class-ninoxa-live-search-settings.php:524
 msgid "Spinner and light sweep can both be active at the same time for a richer loading experience."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:433
+#: includes/class-ninoxa-live-search-settings.php:532
 msgid "Performance"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:435
+#: includes/class-ninoxa-live-search-settings.php:534
 msgid "Both indicators are pure CSS animations — zero JavaScript overhead, no impact on search speed."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:443
+#: includes/class-ninoxa-live-search-settings.php:542
 msgid "Native engine"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:445
+#: includes/class-ninoxa-live-search-settings.php:544
 msgid "All matching modes use the built-in WordPress and MySQL search — no external services or indexes required."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:453
+#: includes/class-ninoxa-live-search-settings.php:552
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:554
+msgid "While the search field is focused, Alt+1, Alt+2, and so on select the matching modes in order. That keeps focus in the input, so switching modes does not fight with result navigation or AJAX refreshes."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:562
 msgid "Fuzzy matching"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:455
+#: includes/class-ninoxa-live-search-settings.php:564
 msgid "Fuzzy mode tolerates one-character typos (missing, wrong, or extra letter) by generating edit-distance-1 wildcard patterns. \"helo\" will match \"hello\"."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:463
+#: includes/class-ninoxa-live-search-settings.php:572
+#: includes/class-ninoxa-live-search-settings.php:973
+msgid "Theme compatible"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:574
+msgid "The default preset preserves the plugin’s established appearance. Choose custom colors only when you need a different brand palette."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:582
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:465
+#: includes/class-ninoxa-live-search-settings.php:584
 msgid "Enjoying the plugin? A review on WordPress.org helps others discover it and motivates continued development."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:619
+#: includes/class-ninoxa-live-search-settings.php:751
 msgid "Clear"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:623
+#: includes/class-ninoxa-live-search-settings.php:755
 msgid "Focus the field and press the shortcut you want to use. Backspace or Delete clears it."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:626
+#: includes/class-ninoxa-live-search-settings.php:758
 msgid "Shown on search field"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:754
+#: includes/class-ninoxa-live-search-settings.php:911
 msgid "Choose how visitors trigger and use live search."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:757
+#: includes/class-ninoxa-live-search-settings.php:914
 msgid "Loading indicators"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:758
+#: includes/class-ninoxa-live-search-settings.php:915
 msgid "Configure the visual feedback shown on the search field while results are loading."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:761
+#: includes/class-ninoxa-live-search-settings.php:918
 msgid "Result matching"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:762
+#: includes/class-ninoxa-live-search-settings.php:919
 msgid "Choose which matching modes visitors can use while searching."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:776
+#: includes/class-ninoxa-live-search-settings.php:923
+msgid "Customize the appearance of the search field and results panel."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:937
 msgid "Keyboard shortcut"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:778
+#: includes/class-ninoxa-live-search-settings.php:939
 msgid "Press keys"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:780
+#: includes/class-ninoxa-live-search-settings.php:941
 msgid "Allowed keys: letters (A–Z), digits (0–9), symbols (/ . , ; - = [ ] ' `), function keys (F1–F12), and named keys — Enter, Escape, Backspace, Delete, Tab, Space, Insert, Home, End, Page Up, Page Down, and arrows. Combine with Ctrl, Alt, Shift, or Cmd. Leave empty to disable the shortcut and its hint."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:785
+#: includes/class-ninoxa-live-search-settings.php:948
+msgid "Focus the search field when visitors type two characters outside any input"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:955
+msgid "Show a focus outline and box shadow on the search field"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:956
+msgid "Turn this off to keep your theme's focus styles instead of the plugin outline."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:960
 msgid "Search results limit"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:787
+#: includes/class-ninoxa-live-search-settings.php:962
 msgid "10"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:789
+#: includes/class-ninoxa-live-search-settings.php:964
 msgid "Number of search results to display before showing the \"More results...\" link."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:794
+#: includes/class-ninoxa-live-search-settings.php:969
+msgid "Appearance preset"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:974
+msgid "Custom colors"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:976
+msgid "Theme compatible uses the plugin defaults and is the safest option for most themes."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:980
+msgid "Accent color"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:986
+msgid "Input background"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:992
+msgid "Input text"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:998
+msgid "Border color"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1004
+msgid "Results background"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1010
+msgid "Results text"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1016
+msgid "Link color"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1022
+msgid "Border radius"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1028
+msgid "Radius in pixels. Use 0 for square corners."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1033
+msgid "Result separator color"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1039
+msgid "Result separator width"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1045
+msgid "Separator thickness in pixels. Use 0 to remove separators."
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1050
+msgid "Selected result background"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1056
+msgid "Selected result text"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1062
+msgid "Selected result border"
+msgstr ""
+
+#: includes/class-ninoxa-live-search-settings.php:1068
 msgid "Spinner"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:796
+#: includes/class-ninoxa-live-search-settings.php:1070
 msgid "Show a spinning indicator inside the search field while loading"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:800
+#: includes/class-ninoxa-live-search-settings.php:1074
 msgid "Spinner position"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:804
+#: includes/class-ninoxa-live-search-settings.php:1078
 msgid "Right"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:805
+#: includes/class-ninoxa-live-search-settings.php:1079
 msgid "Left"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:807
+#: includes/class-ninoxa-live-search-settings.php:1081
 msgid "Side of the search field where the spinner appears."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:811
+#: includes/class-ninoxa-live-search-settings.php:1085
 msgid "Spinner color"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:814
+#: includes/class-ninoxa-live-search-settings.php:1088
 msgid "Color of the spinning indicator arc."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:818
+#: includes/class-ninoxa-live-search-settings.php:1092
 msgid "Spinner size"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:822
+#: includes/class-ninoxa-live-search-settings.php:1096
 msgid "Small (14 px)"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:823
+#: includes/class-ninoxa-live-search-settings.php:1097
 msgid "Medium (16 px)"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:824
+#: includes/class-ninoxa-live-search-settings.php:1098
 msgid "Large (20 px)"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:829
+#: includes/class-ninoxa-live-search-settings.php:1103
 msgid "Spinner offset"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:831
+#: includes/class-ninoxa-live-search-settings.php:1105
 msgid "12"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:833
+#: includes/class-ninoxa-live-search-settings.php:1107
 msgid "Distance from the left or right edge of the input in pixels."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:838
+#: includes/class-ninoxa-live-search-settings.php:1112
 msgid "Light sweep"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:840
+#: includes/class-ninoxa-live-search-settings.php:1114
 msgid "Animate a light sweep across the search field while loading"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:844
+#: includes/class-ninoxa-live-search-settings.php:1118
 msgid "Light sweep speed"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:848
+#: includes/class-ninoxa-live-search-settings.php:1122
 msgid "Fast"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:849
+#: includes/class-ninoxa-live-search-settings.php:1123
 msgid "Normal"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:850
+#: includes/class-ninoxa-live-search-settings.php:1124
 msgid "Slow"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:852
+#: includes/class-ninoxa-live-search-settings.php:1126
 msgid "Set how quickly the light sweep animation travels across the input."
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:856
+#: includes/class-ninoxa-live-search-settings.php:1130
 msgid "Frontend matching controls"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:858
+#: includes/class-ninoxa-live-search-settings.php:1132
 msgid "Let visitors choose the matching mode from the search field"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:864
+#: includes/class-ninoxa-live-search-settings.php:1138
 msgid "Match every word in the query"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:870
+#: includes/class-ninoxa-live-search-settings.php:1144
 msgid "Match any of the words in the query"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:876
+#: includes/class-ninoxa-live-search-settings.php:1150
 msgid "Match the query as a single exact phrase"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:882
+#: includes/class-ninoxa-live-search-settings.php:1156
 msgid "Match whole words only"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:888
+#: includes/class-ninoxa-live-search-settings.php:1162
 msgid "Tolerate one-character typos (missing, wrong, or extra letter)"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:892
+#: includes/class-ninoxa-live-search-settings.php:1166
 msgid "Default matching mode"
 msgstr ""
 
-#: includes/class-ninoxa-live-search-settings.php:902
+#: includes/class-ninoxa-live-search-settings.php:1176
 msgid "The mode selected by default when a visitor starts searching. It must be one of the enabled modes above."
 msgstr ""
