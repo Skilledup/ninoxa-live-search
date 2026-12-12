@@ -254,6 +254,9 @@ jQuery(function ($) {
 				link: $('#ninoxa-live-search-look-link-color').val(),
 				separator: $('#ninoxa-live-search-look-separator-color').val(),
 				separatorWidth: Math.min(10, Math.max(0, parseInt($('#ninoxa-live-search-look-separator-width').val(), 10) || 0)),
+				selectedBackground: $('#ninoxa-live-search-look-selected-background').val(),
+				selectedText: $('#ninoxa-live-search-look-selected-text').val(),
+				selectedBorder: $('#ninoxa-live-search-look-selected-border').val(),
 				radius: Math.min(32, Math.max(0, parseInt($('#ninoxa-live-search-look-border-radius').val(), 10) || 0))
 			};
 
@@ -267,6 +270,9 @@ jQuery(function ($) {
 				'--ninoxa-look-link': values.link,
 				'--ninoxa-look-separator': values.separator,
 				'--ninoxa-look-separator-width': values.separatorWidth + 'px',
+				'--ninoxa-look-selected-background': values.selectedBackground,
+				'--ninoxa-look-selected-text': values.selectedText,
+				'--ninoxa-look-selected-border': values.selectedBorder,
 				'--ninoxa-look-radius': values.radius + 'px'
 			});
 		}

@@ -705,6 +705,14 @@
 	border-bottom: none;
 }
 
+.ninoxa-look-preview-result.is-selected {
+	background: var(--ninoxa-look-selected-background, #e6f3ff);
+	color: var(--ninoxa-look-selected-text, #0073aa);
+	outline: 2px solid var(--ninoxa-look-selected-border, #0073aa);
+	outline-offset: -2px;
+	text-decoration: underline;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */

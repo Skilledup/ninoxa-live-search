@@ -293,8 +293,8 @@ html[dir="rtl"] .search-input-wrapper.ninoxa-live-search-sweeping > .ninoxa-live
 .live-search-more-results:focus,
 .live-search-result.live-search-selected,
 .live-search-more-results.live-search-selected {
-    background-color: #e6f3ff;
-    outline: 2px solid var(--ninoxa-look-accent, #0073aa);
+    background-color: var(--ninoxa-look-selected-background, #e6f3ff);
+    outline: 2px solid var(--ninoxa-look-selected-border, var(--ninoxa-look-accent, #0073aa));
     outline-offset: -2px;
 }
 
@@ -302,15 +302,15 @@ html[dir="rtl"] .search-input-wrapper.ninoxa-live-search-sweeping > .ninoxa-live
 .live-search-more-results:focus a,
 .live-search-result.live-search-selected a,
 .live-search-more-results.live-search-selected a {
-    color: var(--ninoxa-look-accent, #0073aa);
+    color: var(--ninoxa-look-selected-text, var(--ninoxa-look-accent, #0073aa));
     text-decoration: underline;
 }
 
 /* Enhanced focus styles for keyboard navigation */
 .live-search-results [role="option"]:focus,
 .live-search-results [role="option"].live-search-selected {
-    background-color: #e6f3ff;
-    border-color: var(--ninoxa-look-accent, #0073aa);
+    background-color: var(--ninoxa-look-selected-background, #e6f3ff);
+    border-color: var(--ninoxa-look-selected-border, var(--ninoxa-look-accent, #0073aa));
     transition: background-color 0.15s ease-in-out;
 }
 

@@ -75,6 +75,9 @@ class Ninoxa_Live_Search_Assets {
 				'--ninoxa-look-results-text'      => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_results_text' ) ) ?: '#333333',
 				'--ninoxa-look-link'              => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_link_color' ) ) ?: '#0073aa',
 				'--ninoxa-look-separator'         => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_separator_color' ) ) ?: '#eeeeee',
+				'--ninoxa-look-selected-background' => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_background' ) ) ?: '#e6f3ff',
+				'--ninoxa-look-selected-text'       => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_text' ) ) ?: '#0073aa',
+				'--ninoxa-look-selected-border'     => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_border' ) ) ?: '#0073aa',
 			) );
 			$radius = absint( Ninoxa_Live_Search_Options::get( 'look_border_radius' ) );
 			$radius = min( $radius, 32 );

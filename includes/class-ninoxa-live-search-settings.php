@@ -426,6 +426,9 @@ class Ninoxa_Live_Search_Settings {
 						$this->render_field_card( 'look_border_radius', $options );
 						$this->render_field_card( 'look_separator_color', $options );
 						$this->render_field_card( 'look_separator_width', $options );
+						$this->render_field_card( 'look_selected_background', $options );
+						$this->render_field_card( 'look_selected_text', $options );
+						$this->render_field_card( 'look_selected_border', $options );
 						?>
 					</div>
 				</div>
@@ -447,7 +450,7 @@ class Ninoxa_Live_Search_Settings {
 						<button type="button"><?php esc_html_e( 'Any word', 'ninoxa-live-search' ); ?></button>
 					</div>
 					<div class="ninoxa-look-preview-results">
-						<a href="#" class="ninoxa-look-preview-result"><?php esc_html_e( 'Example search result', 'ninoxa-live-search' ); ?></a>
+						<a href="#" class="ninoxa-look-preview-result is-selected"><?php esc_html_e( 'Selected search result', 'ninoxa-live-search' ); ?></a>
 						<a href="#" class="ninoxa-look-preview-result"><?php esc_html_e( 'Another search result', 'ninoxa-live-search' ); ?></a>
 					</div>
 				</div>
@@ -1037,6 +1040,24 @@ class Ninoxa_Live_Search_Settings {
 				'step'              => '1',
 				'description'       => __( 'Separator thickness in pixels. Use 0 to remove separators.', 'ninoxa-live-search' ),
 				'sanitize_callback' => array( $this, 'sanitize_separator_width' ),
+			),
+			'look_selected_background' => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result background', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#e6f3ff',
+			),
+			'look_selected_text'       => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result text', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
+			),
+			'look_selected_border'     => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result border', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
 			),
 			'loading_spinner_enabled' => array(
 				'section'        => 'loading',
