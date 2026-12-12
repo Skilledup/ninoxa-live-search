@@ -58,10 +58,40 @@ class Ninoxa_Live_Search_Assets {
 			$sweep_speed = '1.4s';
 		}
 
-		wp_add_inline_style(
-			'live-search-style',
-			':root{--ninoxa-spinner-color:' . $spinner_color . ';--ninoxa-spinner-size:' . $spinner_size . ';--ninoxa-spinner-offset:' . $spinner_offset . 'px;--ninoxa-sweep-duration:' . $sweep_speed . ';}'
+		$look_values = array(
+			'--ninoxa-spinner-color'   => $spinner_color,
+			'--ninoxa-spinner-size'    => $spinner_size,
+			'--ninoxa-spinner-offset'  => $spinner_offset . 'px',
+			'--ninoxa-sweep-duration'  => $sweep_speed,
 		);
+
+		if ( 'custom' === Ninoxa_Live_Search_Options::get( 'look_preset' ) ) {
+			$look_values = array_merge( $look_values, array(
+				'--ninoxa-look-accent'            => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_accent_color' ) ) ?: '#0073aa',
+				'--ninoxa-look-input-background'  => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_input_background' ) ) ?: '#ffffff',
+				'--ninoxa-look-input-text'        => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_input_text' ) ) ?: '#333333',
+				'--ninoxa-look-border'            => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_border_color' ) ) ?: '#dddddd',
+				'--ninoxa-look-results-background'=> sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_results_background' ) ) ?: '#ffffff',
+				'--ninoxa-look-results-text'      => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_results_text' ) ) ?: '#333333',
+				'--ninoxa-look-link'              => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_link_color' ) ) ?: '#0073aa',
+				'--ninoxa-look-separator'         => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_separator_color' ) ) ?: '#eeeeee',
+			) );
+			$radius = absint( Ninoxa_Live_Search_Options::get( 'look_border_radius' ) );
+			$radius = min( $radius, 32 );
+			$look_values['--ninoxa-look-radius'] = $radius . 'px';
+			$separator_width = min( absint( Ninoxa_Live_Search_Options::get( 'look_separator_width' ) ), 10 );
+			$look_values['--ninoxa-look-separator-width'] = $separator_width . 'px';
+		}
+
+		$inline_css = ':root{' . implode( '', array_map(
+			static function ( $value, $key ) {
+				return $key . ':' . $value . ';';
+			},
+			array_values( $look_values ),
+			array_keys( $look_values )
+		) ) . '}';
+
+		wp_add_inline_style( 'live-search-style', $inline_css );
 
 		wp_localize_script(
 			'live-search',

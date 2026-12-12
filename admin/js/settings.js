@@ -225,11 +225,64 @@ jQuery(function ($) {
 	// Initialise wp-color-picker on all colour inputs in this settings page.
 	$('.ninoxa-settings__input--color').wpColorPicker();
 
+	function initLookFeelPreview() {
+		const $preview = $('[data-ninoxa-look-preview]');
+		const $preset = $('#ninoxa-live-search-look-preset');
+		const $custom = $('#ninoxa-look-custom-options');
+
+		if (!$preview.length) {
+			return;
+		}
+
+		function updatePreview() {
+			const isCustom = $preset.val() === 'custom';
+			$custom.toggleClass('is-expanded', isCustom);
+			$preview.toggleClass('is-theme-preset', !isCustom);
+
+			if (!isCustom) {
+				$preview.removeAttr('style');
+				return;
+			}
+
+			const values = {
+				accent: $('#ninoxa-live-search-look-accent-color').val(),
+				inputBackground: $('#ninoxa-live-search-look-input-background').val(),
+				inputText: $('#ninoxa-live-search-look-input-text').val(),
+				border: $('#ninoxa-live-search-look-border-color').val(),
+				resultsBackground: $('#ninoxa-live-search-look-results-background').val(),
+				resultsText: $('#ninoxa-live-search-look-results-text').val(),
+				link: $('#ninoxa-live-search-look-link-color').val(),
+				separator: $('#ninoxa-live-search-look-separator-color').val(),
+				separatorWidth: Math.min(10, Math.max(0, parseInt($('#ninoxa-live-search-look-separator-width').val(), 10) || 0)),
+				radius: Math.min(32, Math.max(0, parseInt($('#ninoxa-live-search-look-border-radius').val(), 10) || 0))
+			};
+
+			$preview.css({
+				'--ninoxa-look-accent': values.accent,
+				'--ninoxa-look-input-background': values.inputBackground,
+				'--ninoxa-look-input-text': values.inputText,
+				'--ninoxa-look-border': values.border,
+				'--ninoxa-look-results-background': values.resultsBackground,
+				'--ninoxa-look-results-text': values.resultsText,
+				'--ninoxa-look-link': values.link,
+				'--ninoxa-look-separator': values.separator,
+				'--ninoxa-look-separator-width': values.separatorWidth + 'px',
+				'--ninoxa-look-radius': values.radius + 'px'
+			});
+		}
+
+		$preset.on('change input', updatePreview);
+		$(document).on('change input irischange', '.ninoxa-settings__input--color', updatePreview);
+		$('#ninoxa-live-search-look-border-radius').on('change input', updatePreview);
+		$('#ninoxa-live-search-look-separator-width').on('change input', updatePreview);
+		updatePreview();
+	}
+
 	// -------------------------------------------------------------------------
 	// Tab navigation (hash-based)
 	// -------------------------------------------------------------------------
 	function initTabs() {
-		var validTabs = ['general', 'loading', 'matching', 'about'];
+		var validTabs = ['general', 'loading', 'matching', 'look-feel', 'about'];
 
 		function activateTab(tabId) {
 			if (validTabs.indexOf(tabId) === -1) { tabId = 'general'; }
@@ -298,6 +351,7 @@ jQuery(function ($) {
 		});
 	}
 
+	initLookFeelPreview();
 	initTabs();
 	initCollapsibleSections();
 	initToggleControls();

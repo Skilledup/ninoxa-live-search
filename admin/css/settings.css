@@ -29,11 +29,13 @@
 .ninoxa-settings {
 	max-width: 1200px;
 	margin: 20px 20px 20px 0;
+	margin-inline: 20px 0;
 	color: var(--ninoxa-ink);
 }
 
 .rtl .ninoxa-settings {
 	margin: 20px 0 20px 20px;
+	margin-inline: 0 20px;
 }
 
 /* Reset WP default h1 margin inside our wrapper */
@@ -367,6 +369,17 @@
 	margin-top: 16px;
 }
 
+.ninoxa-look-custom-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 24px;
+}
+
+.ninoxa-look-custom-grid .settings-field {
+	min-width: 0;
+	margin-bottom: 0;
+}
+
 /* ==========================================================================
    Select Field
    ========================================================================== */
@@ -413,6 +426,11 @@
 	border-color: var(--ninoxa-accent);
 	box-shadow: 0 0 0 2px var(--ninoxa-accent-soft);
 	outline: none;
+}
+
+.ninoxa-settings__input--number {
+	width: 120px;
+	max-width: 100%;
 }
 
 /* ==========================================================================
@@ -620,6 +638,73 @@
 	color: #ffffff;
 }
 
+.ninoxa-look-preview {
+	max-width: 460px;
+	padding: 16px;
+	border: 1px solid var(--ninoxa-look-border, var(--ninoxa-border));
+	border-radius: var(--ninoxa-look-radius, 8px);
+	background: var(--ninoxa-look-results-background, #ffffff);
+	color: var(--ninoxa-look-results-text, var(--ninoxa-ink));
+}
+
+.ninoxa-look-preview-input {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 42px;
+	padding: 0 12px;
+	border: 1px solid var(--ninoxa-look-border, var(--ninoxa-border));
+	border-radius: var(--ninoxa-look-radius, 4px);
+	background: var(--ninoxa-look-input-background, #ffffff);
+	color: var(--ninoxa-look-input-text, var(--ninoxa-ink));
+}
+
+.ninoxa-look-preview-input kbd {
+	padding: 3px 7px;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	background: transparent;
+	box-shadow: none;
+	font-size: 11px;
+}
+
+.ninoxa-look-preview-modes {
+	display: flex;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.ninoxa-look-preview-modes button {
+	padding: 5px 10px;
+	border: 1px solid var(--ninoxa-look-border, var(--ninoxa-border));
+	border-radius: 999px;
+	background: #ffffff;
+	color: var(--ninoxa-look-results-text, var(--ninoxa-ink));
+}
+
+.ninoxa-look-preview-modes button.is-active {
+	border-color: var(--ninoxa-look-accent, var(--ninoxa-accent));
+	background: var(--ninoxa-look-accent, var(--ninoxa-accent));
+	color: #ffffff;
+}
+
+.ninoxa-look-preview-results {
+	background: var(--ninoxa-look-results-background, #ffffff);
+}
+
+.ninoxa-look-preview-result {
+	display: block;
+	margin-top: 10px;
+	padding: 10px;
+	border-bottom: var(--ninoxa-look-separator-width, 1px) solid var(--ninoxa-look-separator, var(--ninoxa-border));
+	color: var(--ninoxa-look-link, var(--ninoxa-accent));
+	text-decoration: none;
+}
+
+.ninoxa-look-preview-result:last-child {
+	border-bottom: none;
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -645,6 +730,10 @@
 }
 
 @media (max-width: 600px) {
+	.ninoxa-look-custom-grid {
+		grid-template-columns: 1fr;
+	}
+
 	.ninoxa-settings-header {
 		padding: 20px 18px;
 	}
