@@ -225,11 +225,28 @@ jQuery(function ($) {
 	// Initialise wp-color-picker on all colour inputs in this settings page.
 	$('.ninoxa-settings__input--color').wpColorPicker();
 
+	function initLookFeelPreset() {
+		const $preset = $('#ninoxa-live-search-look-preset');
+		const $custom = $('#ninoxa-look-custom-options');
+
+		if (!$preset.length || !$custom.length) {
+			return;
+		}
+
+		function updatePreset() {
+			const isCustom = $preset.val() === 'custom';
+			$custom.toggleClass('is-expanded', isCustom);
+		}
+
+		$preset.on('change input', updatePreset);
+		updatePreset();
+	}
+
 	// -------------------------------------------------------------------------
 	// Tab navigation (hash-based)
 	// -------------------------------------------------------------------------
 	function initTabs() {
-		var validTabs = ['general', 'loading', 'matching', 'about'];
+		var validTabs = ['general', 'loading', 'matching', 'look-feel', 'about'];
 
 		function activateTab(tabId) {
 			if (validTabs.indexOf(tabId) === -1) { tabId = 'general'; }
@@ -298,6 +315,7 @@ jQuery(function ($) {
 		});
 	}
 
+	initLookFeelPreset();
 	initTabs();
 	initCollapsibleSections();
 	initToggleControls();

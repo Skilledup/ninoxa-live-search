@@ -161,6 +161,12 @@ class Ninoxa_Live_Search_Settings {
 					</span>
 					<?php esc_html_e( 'Matching', 'ninoxa-live-search' ); ?>
 				</a>
+				<a href="#look-feel" class="nav-tab" data-ninoxa-tab="look-feel">
+					<span class="ninoxa-tab-icon">
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3a2 2 0 0 1 2-2h1.5A5.5 5.5 0 0 0 22 10c0-4.4-4.5-8-10-8z"/></svg>
+					</span>
+					<?php esc_html_e( 'Look & Feel', 'ninoxa-live-search' ); ?>
+				</a>
 				<a href="#about" class="nav-tab" data-ninoxa-tab="about">
 					<span class="ninoxa-tab-icon">
 						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -184,6 +190,10 @@ class Ninoxa_Live_Search_Settings {
 
 						<div class="ninoxa-tab-pane" id="ninoxa-tab-matching" data-tab="matching">
 							<?php $this->render_tab_matching(); ?>
+						</div>
+
+						<div class="ninoxa-tab-pane" id="ninoxa-tab-look-feel" data-tab="look-feel">
+							<?php $this->render_tab_look_feel(); ?>
 						</div>
 
 						<div class="ninoxa-tab-pane" id="ninoxa-tab-about" data-tab="about">
@@ -381,6 +391,79 @@ class Ninoxa_Live_Search_Settings {
 	}
 
 	/**
+	 * Render the Look & Feel tab content.
+	 *
+	 * @return void
+	 */
+	private function render_tab_look_feel() {
+		$options = Ninoxa_Live_Search_Options::get_all();
+		$custom  = 'custom' === (string) $options['look_preset'];
+		?>
+		<div class="ninoxa-settings-card ninoxa-settings-card-highlight">
+			<div class="settings-card-header">
+				<span class="settings-card-icon">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3a2 2 0 0 1 2-2h1.5A5.5 5.5 0 0 0 22 10c0-4.4-4.5-8-10-8z"/></svg>
+				</span>
+				<h3><?php esc_html_e( 'Appearance', 'ninoxa-live-search' ); ?></h3>
+			</div>
+			<div class="settings-card-body">
+				<p class="settings-card-intro"><?php esc_html_e( 'Choose plugin defaults or customize the search field and results panel.', 'ninoxa-live-search' ); ?></p>
+				<?php $this->render_field_card( 'look_preset', $options ); ?>
+			</div>
+		</div>
+
+		<div class="ninoxa-settings-collapsible<?php echo $custom ? ' is-expanded' : ''; ?>" id="ninoxa-look-custom-options">
+			<div class="ninoxa-look-sections">
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Search Field', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
+						$this->render_field_card( 'look_accent_color', $options );
+						$this->render_field_card( 'look_input_background', $options );
+						$this->render_field_card( 'look_input_text', $options );
+						$this->render_field_card( 'look_border_color', $options );
+						$this->render_field_card( 'look_border_radius', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Results Panel', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
+						$this->render_field_card( 'look_results_background', $options );
+						$this->render_field_card( 'look_results_text', $options );
+						$this->render_field_card( 'look_link_color', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Result Separators', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
+						$this->render_field_card( 'look_separator_color', $options );
+						$this->render_field_card( 'look_separator_width', $options );
+						?>
+					</div>
+				</div>
+
+				<div class="ninoxa-settings-card">
+					<div class="settings-card-header"><h3><?php esc_html_e( 'Keyboard Selection', 'ninoxa-live-search' ); ?></h3></div>
+					<div class="settings-card-body ninoxa-look-custom-grid">
+						<?php
+						$this->render_field_card( 'look_selected_background', $options );
+						$this->render_field_card( 'look_selected_text', $options );
+						$this->render_field_card( 'look_selected_border', $options );
+						?>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Render the About tab content.
 	 *
 	 * @return void
@@ -481,6 +564,16 @@ class Ninoxa_Live_Search_Settings {
 				<p><?php esc_html_e( 'Fuzzy mode tolerates one-character typos (missing, wrong, or extra letter) by generating edit-distance-1 wildcard patterns. "helo" will match "hello".', 'ninoxa-live-search' ); ?></p>
 			</div>
 
+			<div class="sidebar-tip" data-sidebar-tab="look-feel">
+				<div class="tip-header">
+					<span class="tip-icon">
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3a2 2 0 0 1 2-2h1.5A5.5 5.5 0 0 0 22 10c0-4.4-4.5-8-10-8z"/></svg>
+					</span>
+					<strong><?php esc_html_e( 'Theme compatible', 'ninoxa-live-search' ); ?></strong>
+				</div>
+				<p><?php esc_html_e( 'The default preset preserves the plugin’s established appearance. Choose custom colors only when you need a different brand palette.', 'ninoxa-live-search' ); ?></p>
+			</div>
+
 			<div class="sidebar-tip" data-sidebar-tab="about">
 				<div class="tip-header">
 					<span class="tip-icon">
@@ -573,6 +666,19 @@ class Ninoxa_Live_Search_Settings {
 							esc_attr( $field_id ),
 							esc_attr( $value ? $value : $default_color ),
 							esc_attr( $default_color )
+						);
+						break;
+
+					case 'number':
+						printf(
+							'<input id="%1$s" name="%2$s[%3$s]" type="number" value="%4$s" min="%5$s" max="%6$s" step="%7$s" class="ninoxa-settings__input ninoxa-settings__input--number" />',
+							esc_attr( $input_id ),
+							esc_attr( Ninoxa_Live_Search_Options::OPTION_NAME ),
+							esc_attr( $field_id ),
+							esc_attr( $value ),
+							esc_attr( isset( $field['min'] ) ? $field['min'] : '0' ),
+							esc_attr( isset( $field['max'] ) ? $field['max'] : '' ),
+							esc_attr( isset( $field['step'] ) ? $field['step'] : '1' )
 						);
 						break;
 
@@ -772,6 +878,28 @@ class Ninoxa_Live_Search_Settings {
 	}
 
 	/**
+	 * Sanitize the border radius.
+	 *
+	 * @param mixed $value Raw field value.
+	 * @return string
+	 */
+	public function sanitize_border_radius( $value ) {
+		$radius = absint( $value );
+
+		return (string) min( $radius, 32 );
+	}
+
+	/**
+	 * Sanitize the result separator width.
+	 *
+	 * @param mixed $value Raw field value.
+	 * @return string
+	 */
+	public function sanitize_separator_width( $value ) {
+		return (string) min( absint( $value ), 10 );
+	}
+
+	/**
 	 * Return the settings sections schema.
 	 *
 	 * @return array<string, array<string, string>>
@@ -789,6 +917,10 @@ class Ninoxa_Live_Search_Settings {
 			'matching' => array(
 				'title'       => __( 'Result matching', 'ninoxa-live-search' ),
 				'description' => __( 'Choose which matching modes visitors can use while searching.', 'ninoxa-live-search' ),
+			),
+			'look-feel' => array(
+				'title'       => __( 'Look & Feel', 'ninoxa-live-search' ),
+				'description' => __( 'Customize the appearance of the search field and results panel.', 'ninoxa-live-search' ),
 			),
 		);
 	}
@@ -831,6 +963,105 @@ class Ninoxa_Live_Search_Settings {
 				'input_class'       => 'regular-text ninoxa-settings__input',
 				'description'       => __( 'Number of search results to display before showing the "More results..." link.', 'ninoxa-live-search' ),
 				'sanitize_callback' => array( $this, 'sanitize_search_results_limit' ),
+			),
+			'look_preset'             => array(
+				'section'     => 'look-feel',
+				'label'       => __( 'Appearance preset', 'ninoxa-live-search' ),
+				'type'        => 'select',
+				'default'     => 'theme',
+				'options'     => array(
+					'theme'  => __( 'Theme compatible', 'ninoxa-live-search' ),
+					'custom' => __( 'Custom colors', 'ninoxa-live-search' ),
+				),
+				'description' => __( 'Theme compatible uses the plugin defaults and is the safest option for most themes.', 'ninoxa-live-search' ),
+			),
+			'look_accent_color'       => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Accent color', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
+			),
+			'look_input_background'   => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Input background', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#ffffff',
+			),
+			'look_input_text'         => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Input text', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#333333',
+			),
+			'look_border_color'       => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Border color', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#dddddd',
+			),
+			'look_results_background' => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Results background', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#ffffff',
+			),
+			'look_results_text'       => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Results text', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#333333',
+			),
+			'look_link_color'         => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Link color', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
+			),
+			'look_border_radius'      => array(
+				'section'     => 'look-feel',
+				'label'       => __( 'Border radius', 'ninoxa-live-search' ),
+				'type'        => 'number',
+				'default'     => '4',
+				'min'         => '0',
+				'max'         => '32',
+				'step'        => '1',
+				'description' => __( 'Radius in pixels. Use 0 for square corners.', 'ninoxa-live-search' ),
+				'sanitize_callback' => array( $this, 'sanitize_border_radius' ),
+			),
+			'look_separator_color'    => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Result separator color', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#eeeeee',
+			),
+			'look_separator_width'    => array(
+				'section'           => 'look-feel',
+				'label'             => __( 'Result separator width', 'ninoxa-live-search' ),
+				'type'              => 'number',
+				'default'           => '1',
+				'min'               => '0',
+				'max'               => '10',
+				'step'              => '1',
+				'description'       => __( 'Separator thickness in pixels. Use 0 to remove separators.', 'ninoxa-live-search' ),
+				'sanitize_callback' => array( $this, 'sanitize_separator_width' ),
+			),
+			'look_selected_background' => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result background', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#e6f3ff',
+			),
+			'look_selected_text'       => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result text', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
+			),
+			'look_selected_border'     => array(
+				'section' => 'look-feel',
+				'label'   => __( 'Selected result border', 'ninoxa-live-search' ),
+				'type'    => 'color',
+				'default' => '#0073aa',
 			),
 			'loading_spinner_enabled' => array(
 				'section'        => 'loading',

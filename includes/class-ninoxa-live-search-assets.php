@@ -58,10 +58,55 @@ class Ninoxa_Live_Search_Assets {
 			$sweep_speed = '1.4s';
 		}
 
-		wp_add_inline_style(
-			'live-search-style',
-			':root{--ninoxa-spinner-color:' . $spinner_color . ';--ninoxa-spinner-size:' . $spinner_size . ';--ninoxa-spinner-offset:' . $spinner_offset . 'px;--ninoxa-sweep-duration:' . $sweep_speed . ';}'
+		$look_values = array(
+			'--ninoxa-spinner-color'   => $spinner_color,
+			'--ninoxa-spinner-size'    => $spinner_size,
+			'--ninoxa-spinner-offset'  => $spinner_offset . 'px',
+			'--ninoxa-sweep-duration'  => $sweep_speed,
 		);
+
+		$is_custom_look = 'custom' === Ninoxa_Live_Search_Options::get( 'look_preset' );
+
+		if ( $is_custom_look ) {
+			$look_values = array_merge( $look_values, array(
+				'--ninoxa-look-accent'            => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_accent_color' ) ) ?: '#0073aa',
+				'--ninoxa-look-input-background'  => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_input_background' ) ) ?: '#ffffff',
+				'--ninoxa-look-input-text'        => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_input_text' ) ) ?: '#333333',
+				'--ninoxa-look-border'            => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_border_color' ) ) ?: '#dddddd',
+				'--ninoxa-look-results-background'=> sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_results_background' ) ) ?: '#ffffff',
+				'--ninoxa-look-results-text'      => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_results_text' ) ) ?: '#333333',
+				'--ninoxa-look-link'              => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_link_color' ) ) ?: '#0073aa',
+				'--ninoxa-look-separator'         => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_separator_color' ) ) ?: '#eeeeee',
+				'--ninoxa-look-selected-background' => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_background' ) ) ?: '#e6f3ff',
+				'--ninoxa-look-selected-text'       => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_text' ) ) ?: '#0073aa',
+				'--ninoxa-look-selected-border'     => sanitize_hex_color( Ninoxa_Live_Search_Options::get( 'look_selected_border' ) ) ?: '#0073aa',
+			) );
+			$radius = absint( Ninoxa_Live_Search_Options::get( 'look_border_radius' ) );
+			$radius = min( $radius, 32 );
+			$look_values['--ninoxa-look-radius'] = $radius . 'px';
+			$separator_width = min( absint( Ninoxa_Live_Search_Options::get( 'look_separator_width' ) ), 10 );
+			$look_values['--ninoxa-look-separator-width'] = $separator_width . 'px';
+		}
+
+		$inline_css = '.search-input-wrapper, .live-search-results{' . implode( '', array_map(
+			static function ( $value, $key ) {
+				return $key . ':' . $value . ';';
+			},
+			array_values( $look_values ),
+			array_keys( $look_values )
+		) ) . '}';
+
+		// Apply Search Field Look & Feel to real inputs (.ninoxa-live-search-input).
+		if ( $is_custom_look ) {
+			$inline_css .= '.search-input-wrapper input[type="search"],.search-input-wrapper input[name="s"],.search-input-wrapper .ninoxa-live-search-input{'
+				. 'background:var(--ninoxa-look-input-background);'
+				. 'color:var(--ninoxa-look-input-text);'
+				. 'border:1px solid var(--ninoxa-look-border);'
+				. 'border-radius:var(--ninoxa-look-radius);'
+				. '}';
+		}
+
+		wp_add_inline_style( 'live-search-style', $inline_css );
 
 		wp_localize_script(
 			'live-search',
